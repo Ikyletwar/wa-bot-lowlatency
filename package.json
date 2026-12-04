@@ -1,0 +1,28 @@
+{
+  "name": "wa-bot-lowlatency",
+  "version": "1.3.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "pair": "node index.js --pair",
+    "check": "node --check index.js && node --check config.js && for f in src/*.js test/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test test/*.test.js",
+    "verify": "npm run check && npm test"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "pino": "10.4.0",
+    "qrcode": "1.5.4",
+    "qrcode-terminal": "0.12.0",
+    "sharp": "0.35.6"
+  },
+  "allowScripts": {
+    "@whiskeysockets/baileys@7.0.0-rc14": true,
+    "protobufjs": false,
+    "sharp@0.35.6": true
+  }
+}
